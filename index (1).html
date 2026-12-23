@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Once Upon a Phrasal Verb — สื่อการเรียนรู้ ม.ต้น</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Fredoka:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-top: #cfeaf5;
+      --sky-mid: #b6dfee;
+      --sky-bot: #9ad1e4;
+      --wood-dark: #4f2c17;
+      --wood-mid: #744425;
+      --wood-light: #9e6238;
+      --parchment-light: #f6e7cb;
+      --parchment-mid: #ead3ab;
+      --parchment-dark: #cfa875;
+      --apple-red: #c9372c;
+      --apple-bright: #e04d40;
+      --leaf-dark: #2f6b32;
+      --leaf-mid: #4e8c3f;
+      --leaf-light: #76b157;
+      --gold: #d9a441;
+      --gold-bright: #f2c967;
+      --bluebird: #4a95bf;
+      --text-ink: #3e2719;
+      --text-muted: #684b36;
+      --font-size-base: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: var(--font-size-base);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      color: var(--text-ink);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-bot) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle storybook cloud & sparkle backdrop */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,0.45) 0%, transparent 18%),
+        radial-gradient(circle at 86% 24%, rgba(255,255,255,0.4) 0%, transparent 20%),
+        radial-gradient(circle at 50% 60%, rgba(255,255,255,0.22) 0%, transparent 32%),
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.35) 0%, transparent 22%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 20px;
+      background: rgba(79, 44, 23, 0.92);
+      color: #fff6e5;
+      border-bottom: 4px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(45, 22, 10, 0.25);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: rgba(246, 231, 203, 0.14);
+      border: 1px solid rgba(242, 201, 103, 0.45);
+      color: #fff6e5;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--gold);
+      color: var(--wood-dark);
+      transform: translateY(-1px);
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .font-btn {
+      background: var(--parchment-light);
+      color: var(--wood-dark);
+      border: 2px solid var(--gold);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .font-btn:hover {
+      background: var(--gold-bright);
+    }
+
+    /* Decorative Hero Banner */
+    .hero {
+      position: relative;
+      padding: 36px 0 42px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .tree-left, .tree-right {
+      position: absolute;
+      top: 0;
+      width: 190px;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.92;
+    }
+
+    .tree-left { left: -24px; }
+    .tree-right { right: -24px; transform: scaleX(-1); }
+
+    @media (max-width: 900px) {
+      .tree-left, .tree-right { opacity: 0.28; width: 120px; }
+    }
+
+    .bunting {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+
+    .flag {
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 24px solid var(--apple-red);
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.12));
+    }
+    .flag:nth-child(2n) { border-top-color: #f4d378; }
+    .flag:nth-child(3n) { border-top-color: #6ab0c9; }
+    .flag:nth-child(4n) { border-top-color: #e69d95; }
+
+    .hero-banner {
+      display: inline-block;
+      background: linear-gradient(180deg, #fff5e1 0%, var(--parchment-mid) 100%);
+      border: 4px solid var(--wood-mid);
+      border-radius: 26px;
+      padding: 26px 40px 28px;
+      box-shadow:
+        0 10px 0 var(--wood-dark),
+        0 18px 34px rgba(62, 39, 25, 0.28),
+        inset 0 0 0 3px var(--gold);
+      max-width: 780px;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--apple-red);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 6px rgba(201, 55, 44, 0.35);
+    }
+
+    .hero-title {
+      font-family: 'Cinzel Decorative', 'Fredoka', serif;
+      font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+      color: var(--apple-red);
+      text-shadow: 2px 2px 0 #fff, 3px 4px 0 rgba(79, 44, 23, 0.25);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Fredoka', 'Sarabun', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--wood-mid);
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-ink);
+      max-width: 600px;
+      margin: 0 auto 20px;
+      line-height: 1.65;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--apple-bright) 0%, var(--apple-red) 100%);
+      color: #fff;
+      box-shadow: 0 5px 0 #8a2018, 0 8px 16px rgba(138, 32, 24, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(180deg, #ffe28c 0%, var(--gold) 100%);
+      color: var(--wood-dark);
+      box-shadow: 0 5px 0 #9b6c1a, 0 8px 16px rgba(155, 108, 26, 0.25);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    /* Thought bubble badge from the board */
+    .thought-cloud {
+      position: absolute;
+      top: -18px;
+      right: -28px;
+      background: #ffffff;
+      color: var(--bluebird);
+      border: 3px solid var(--bluebird);
+      border-radius: 50%;
+      padding: 14px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      line-height: 1.15;
+      box-shadow: 0 6px 14px rgba(74, 149, 191, 0.25);
+      transform: rotate(6deg);
+    }
+
+    @media (max-width: 720px) {
+      .thought-cloud { display: none; }
+      .hero-banner { padding: 22px 18px; }
+    }
+
+    /* Section wrapper */
+    section {
+      margin: 44px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--leaf-mid);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .section-title {
+      font-family: 'Fredoka', 'Sarabun', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      color: var(--wood-dark);
+      text-shadow: 0 2px 0 rgba(255,255,255,0.6);
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Wooden Board Panel */
+    .story-panel {
+      background: linear-gradient(180deg, #fff7e6 0%, var(--parchment-light) 100%);
+      border: 4px solid var(--wood-mid);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 8px 0 var(--wood-dark), 0 14px 28px rgba(62, 39, 25, 0.18);
+      position: relative;
+    }
+
+    .nail {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(circle at 35% 35%, #ffe699, #b27b22);
+      border: 1.5px solid var(--wood-dark);
+      border-radius: 50%;
+    }
+    .nail.tl { top: 10px; left: 10px; }
+    .nail.tr { top: 10px; right: 10px; }
+    .nail.bl { bottom: 10px; left: 10px; }
+    .nail.br { bottom: 10px; right: 10px; }
+
+    /* Interactive Magic Formula Mixer */
+    .mixer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1.3fr;
+      gap: 14px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .mixer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .mixer-op { transform: rotate(90deg); margin: 0 auto; }
+    }
+
+    .mixer-box {
+      background: #fff;
+      border: 3px dashed var(--parchment-dark);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .mixer-box label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--wood-mid);
+      margin-bottom: 8px;
+    }
+
+    .mixer-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--wood-light);
+      font-family: 'Fredoka', 'Sarabun', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--wood-dark);
+      background: var(--parchment-light);
+      cursor: pointer;
+    }
+
+    .mixer-op {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--apple-red);
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      box-shadow: 0 3px 0 var(--parchment-dark);
+    }
+
+    .mixer-result {
+      background: linear-gradient(135deg, #e7f6fa 0%, #fff4db 100%);
+      border: 3px solid var(--bluebird);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .mixer-result-word {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.55rem;
+      color: var(--apple-red);
+      font-weight: 700;
+    }
+
+    .mixer-result-mean {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .mixer-result-ex {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Tricks Grid */
+    .tricks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .trick-card {
+      background: linear-gradient(180deg, #fffaf0 0%, var(--parchment-mid) 100%);
+      border: 3px solid var(--wood-mid);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 0 var(--wood-dark);
+      transition: transform 0.2s ease;
+    }
+
+    .trick-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .trick-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .trick-title {
+      font-family: 'Fredoka', 'Sarabun', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--apple-red);
+      margin-bottom: 8px;
+    }
+
+    .trick-list {
+      list-style: none;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .trick-list li {
+      margin-bottom: 6px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .trick-list li::before {
+      content: "🍎";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 0.8rem;
+    }
+
+    /* Filter & Search Bar for Cards */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      background: rgba(255, 248, 232, 0.85);
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 2px solid var(--wood-light);
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--parchment-dark);
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text-ink);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      background: #fff;
+      border: 2px solid var(--wood-light);
+      color: var(--wood-dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: 'Fredoka', 'Sarabun', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .filter-chip.active, .filter-chip:hover {
+      background: var(--apple-red);
+      border-color: var(--apple-red);
+      color: #fff;
+    }
+
+    /* Flip Card Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 250px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.55s cubic-bezier(0.22, 0.85, 0.35, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 18px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 3px solid var(--wood-mid);
+      box-shadow: 0 7px 0 var(--wood-dark), 0 10px 18px rgba(0,0,0,0.14);
+    }
+
+    .card-front {
+      background: linear-gradient(180deg, #f9edd3 0%, #ebd2a4 100%);
+    }
+
+    .card-back {
+      background: linear-gradient(180deg, #fffdf7 0%, #e5f4fa 100%);
+      border-color: var(--bluebird);
+      box-shadow: 0 7px 0 #2f6c8e, 0 10px 18px rgba(0,0,0,0.14);
+      transform: rotateY(180deg);
+    }
+
+    .board-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--wood-dark);
+      align-self: center;
+    }
+
+    .board-badge.bonus {
+      background: var(--leaf-mid);
+      color: #fff;
+    }
+
+    .phrasal-word {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      margin: 6px 0 4px;
+    }
+
+    .phrasal-def-en {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .phrasal-mean-th {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--apple-red);
+      margin-bottom: 4px;
+    }
+
+    .phrasal-ex {
+      font-size: 0.9rem;
+      color: var(--text-ink);
+      background: rgba(255,255,255,0.75);
+      padding: 8px 10px;
+      border-radius: 10px;
+      border-left: 4px solid var(--gold);
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .speak-btn {
+      background: var(--wood-mid);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .speak-btn:hover { background: var(--apple-red); }
+
+    /* Quiz Section */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--wood-dark);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #e3d0b0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 2px solid var(--wood-light);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--leaf-light), var(--gold-bright));
+      transition: width 0.35s ease;
+    }
+
+    .quiz-question {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      margin-bottom: 18px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-opt {
+      background: #fff;
+      border: 3px solid var(--parchment-dark);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-family: 'Fredoka', 'Sarabun', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--wood-dark);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--bluebird);
+      background: #eef8fc;
+      transform: translateY(-2px);
+    }
+
+    .quiz-opt.correct {
+      background: #dff3d8;
+      border-color: var(--leaf-mid);
+      color: #1f5422;
+    }
+
+    .quiz-opt.wrong {
+      background: #fde4e2;
+      border-color: var(--apple-red);
+      color: #821d15;
+    }
+
+    .quiz-feedback {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: #dff3d8; color: #1f5422; border: 2px solid var(--leaf-mid); }
+    .quiz-feedback.err { background: #fde4e2; color: #821d15; border: 2px solid var(--apple-red); }
+
+    .quiz-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Footer bushes matching the board */
+    .forest-floor {
+      margin-top: 56px;
+      background: linear-gradient(180deg, var(--leaf-light) 0%, var(--leaf-mid) 35%, var(--leaf-dark) 100%);
+      color: #fff6e5;
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 6px solid #8cc768;
+      position: relative;
+    }
+
+    .forest-floor p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="topbar">
+    <div class="brand">🍎 Once Upon a Phrasal Verb</div>
+    <div class="nav-links">
+      <a href="#mixer" class="nav-btn">สูตรผสมคำ</a>
+      <a href="#tricks" class="nav-btn">ทริคการสังเกต</a>
+      <a href="#cards" class="nav-btn">การ์ดคำศัพท์</a>
+      <a href="#quiz" class="nav-btn">มินิเกมควิซ</a>
+    </div>
+    <div class="font-controls" title="ปรับขนาดตัวอักษรสำหรับนำเสนอหน้าชั้นเรียน">
+      <button class="font-btn" onclick="adjustFont(-2)">A-</button>
+      <button class="font-btn" onclick="adjustFont(2)">A+</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <!-- Left Tree SVG -->
+    <svg class="tree-left" viewBox="0 0 200 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-10 420 L40 420 L55 170 L100 110 L75 95 L42 135 L15 0 L-10 0 Z" fill="#6b3e23"/>
+      <circle cx="85" cy="70" r="55" fill="#4e8c3f"/>
+      <circle cx="130" cy="115" r="42" fill="#3c7330"/>
+      <circle cx="35" cy="110" r="58" fill="#61a14d"/>
+      <circle cx="95" cy="82" r="9" fill="#d93b2f"/>
+      <circle cx="52" cy="128" r="8" fill="#d93b2f"/>
+      <circle cx="128" cy="125" r="8" fill="#e65345"/>
+      <circle cx="72" cy="52" r="7" fill="#fff0f2"/>
+      <circle cx="115" cy="95" r="6" fill="#ffe1e6"/>
+    </svg>
+
+    <!-- Right Tree SVG -->
+    <svg class="tree-right" viewBox="0 0 200 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-10 420 L40 420 L55 170 L100 110 L75 95 L42 135 L15 0 L-10 0 Z" fill="#6b3e23"/>
+      <circle cx="85" cy="70" r="55" fill="#4e8c3f"/>
+      <circle cx="130" cy="115" r="42" fill="#3c7330"/>
+      <circle cx="35" cy="110" r="58" fill="#61a14d"/>
+      <circle cx="95" cy="82" r="9" fill="#d93b2f"/>
+      <circle cx="52" cy="128" r="8" fill="#d93b2f"/>
+      <circle cx="128" cy="125" r="8" fill="#e65345"/>
+      <circle cx="72" cy="52" r="7" fill="#fff0f2"/>
+    </svg>
+
+    <div class="container">
+      <div class="bunting" aria-hidden="true">
+        <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+      </div>
+
+      <div class="hero-banner">
+        <div class="thought-cloud">Mix Two Words,<br>One New Meaning!</div>
+        <div class="hero-badge">✨ สื่อการเรียนรู้ภาษาอังกฤษ ม.1 – ม.3</div>
+        <h1 class="hero-title">Once Upon a Phrasal Verb</h1>
+        <p class="hero-subtitle">กริยาวลีสุดมหัศจรรย์: ผสมสองคำ ได้หนึ่งความหมายใหม่!</p>
+        <p class="hero-desc">
+          มาร่วมผจญภัยในป่าแห่งนิทาน เรียนรู้ <strong>Phrasal Verb</strong> แบบเข้าใจง่าย พร้อมทริคการสังเกตที่ใช้ได้จริงในชีวิตประจำวัน
+          ต่อยอดจากบอร์ดในห้องเรียนสู่การฟัง-พูดภาษาอังกฤษอย่างมั่นใจ 🐦🍎
+        </p>
+        <div class="hero-cta-group">
+          <a href="#cards" class="btn-primary">📖 เปิดสมุดคำศัพท์</a>
+          <a href="#quiz" class="btn-secondary">🎮 ตะลุยเกมควิซ</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Section 1: Interactive Magic Formula Mixer -->
+    <section id="mixer">
+      <div class="section-header">
+        <span class="section-tag">บทที่ 1 • พื้นฐานน่ารู้</span>
+        <h2 class="section-title">🪄 หม้อปรุงคำวิเศษ (Magic Mixing Box)</h2>
+        <p class="section-sub">
+          Phrasal Verb เกิดจาก <strong>คำกริยา (Verb)</strong> + <strong>คำบอกทิศทาง/บุพบท (Particle)</strong> แล้วความหมายจะเปลี่ยนไปจากเดิม! ลองผสมคำดูสิ
+        </p>
+      </div>
+
+      <div class="story-panel">
+        <span class="nail tl"></span><span class="nail tr"></span>
+        <span class="nail bl"></span><span class="nail br"></span>
+
+        <div class="mixer-grid">
+          <div class="mixer-box">
+            <label for="verbSelect">เลือกคำกริยา (Verb)</label>
+            <select id="verbSelect" class="mixer-select" onchange="updateMixer()">
+              <option value="give">give (ให้)</option>
+              <option value="calm">calm (สงบ)</option>
+              <option value="run">run (วิ่ง)</option>
+              <option value="hang">hang (แขวน)</option>
+              <option value="look">look (มอง)</option>
+              <option value="throw">throw (โยน)</option>
+              <option value="get">get (ได้รับ)</option>
+            </select>
+          </div>
+
+          <div class="mixer-op">+</div>
+
+          <div class="mixer-box">
+            <label for="partSelect">เลือกคำตามหลัง (Particle)</label>
+            <select id="partSelect" class="mixer-select" onchange="updateMixer()">
+              <option value="up">up (ขึ้น)</option>
+              <option value="down">down (ลง)</option>
+              <option value="out of">out of (ออกจาก)</option>
+              <option value="out">out (ข้างนอก)</option>
+              <option value="forward to">forward to (ไปข้างหน้า)</option>
+              <option value="away">away (ออกไปไกล)</option>
+              <option value="along with">along with (ไปตาม/ด้วยกัน)</option>
+            </select>
+          </div>
+
+          <div class="mixer-op">=</div>
+
+          <div class="mixer-result" id="mixerResult">
+            <div class="mixer-result-word">give up</div>
+            <div class="mixer-result-mean">ยอมแพ้ / เลิกพยายาม</div>
+            <div class="mixer-result-ex">"Don't give up! You can do it!"</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 4 Magic Tricks -->
+    <section id="tricks">
+      <div class="section-header">
+        <span class="section-tag">บทที่ 2 • เคล็ดลับจำแม่น</span>
+        <h2 class="section-title">🧙‍♂️ 4 ทริคเด็ดจากคนแคระทั้ง 7</h2>
+        <p class="section-sub">เจอ Phrasal Verb คำใหม่ในข้อสอบหรือชีวิตจริง ใช้ทริคเหล่านี้ช่วยเดาความหมายได้เลย!</p>
+      </div>
+
+      <div class="tricks-grid">
+        <div class="trick-card">
+          <div class="trick-icon">🧭</div>
+          <h3 class="trick-title">1. สังเกตทิศทางของคำหลัง</h3>
+          <ul class="trick-list">
+            <li><strong>UP</strong> มักหมายถึง <em>เสร็จสิ้น / เพิ่มขึ้น / ลุกขึ้น</em> (wake up, clean up)</li>
+            <li><strong>DOWN</strong> มักหมายถึง <em>ลดลง / สงบลง / จดลง</em> (calm down, slow down)</li>
+            <li><strong>OUT</strong> มักหมายถึง <em>หมด / ออกไปข้างนอก</em> (run out of, hang out)</li>
+            <li><strong>OFF</strong> มักหมายถึง <em>ปิด / ออกเดินทาง</em> (turn off, take off)</li>
+          </ul>
+        </div>
+
+        <div class="trick-card">
+          <div class="trick-icon">🔍</div>
+          <h3 class="trick-title">2. เดาจากบริบท (Context Clues)</h3>
+          <ul class="trick-list">
+            <li>อย่าแปลตรงตัวทีละคำ! ให้ดูประโยคข้างเคียง</li>
+            <li>เช่น <em>"We <strong>ran out of</strong> milk, so I will buy more."</em> → ต้องไปซื้อเพิ่ม แปลว่า <strong>นมหมด!</strong></li>
+          </ul>
+        </div>
+
+        <div class="trick-card">
+          <div class="trick-icon">🧩</div>
+          <h3 class="trick-title">3. ระวังการวางกรรม (Pronoun)</h3>
+          <ul class="trick-list">
+            <li>ถ้ากรรมเป็นคำนาม วางตรงกลางหรือหลังก็ได้: <em>throw away the bottle</em> / <em>throw the bottle away</em></li>
+            <li>ถ้ากรรมเป็น <strong>it / them</strong> ต้องวาง<strong>ตรงกลาง</strong>เสมอ: <strong>throw it away</strong> ✅</li>
+          </ul>
+        </div>
+
+        <div class="trick-card">
+          <div class="trick-icon">👨‍👩‍👧‍👦</div>
+          <h3 class="trick-title">4. จำเป็นกลุ่มครอบครัวกริยา</h3>
+          <ul class="trick-list">
+            <li>จับกลุ่มคำที่มีกริยาตัวเดียวกัน เช่น กลุ่ม <strong>LOOK</strong></li>
+            <li><em>look for</em> (มองหา) • <em>look after</em> (ดูแล) • <em>look forward to</em> (ตั้งตารอ)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Storyboard Flip Cards -->
+    <section id="cards">
+      <div class="section-header">
+        <span class="section-tag">บทที่ 3 • คลังคำศัพท์นิทาน</span>
+        <h2 class="section-title">📚 การ์ดคำศัพท์จากบอร์ด & คำใช้บ่อย</h2>
+        <p class="section-sub">คลิกที่การ์ดเพื่อพลิกดูความหมายภาษาไทย ตัวอย่างประโยค และกดปุ่ม 🔊 เพื่อฟังเสียงอ่าน</p>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔎 ค้นหาคำศัพท์ หรือความหมาย..." oninput="renderCards()">
+        <div class="filter-group" id="filterGroup">
+          <button class="filter-chip active" data-filter="all" onclick="setFilter('all', this)">ทั้งหมด (15)</button>
+          <button class="filter-chip" data-filter="board" onclick="setFilter('board', this)">⭐ จากบอร์ด (7)</button>
+          <button class="filter-chip" data-filter="up" onclick="setFilter('up', this)">UP</button>
+          <button class="filter-chip" data-filter="down" onclick="setFilter('down', this)">DOWN</button>
+          <button class="filter-chip" data-filter="out" onclick="setFilter('out', this)">OUT</button>
+          <button class="filter-chip" data-filter="off" onclick="setFilter('off', this)">OFF</button>
+          <button class="filter-chip" data-filter="other" onclick="setFilter('other', this)">อื่นๆ</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <!-- Section 4: Forest Quest Quiz -->
+    <section id="quiz">
+      <div class="section-header">
+        <span class="section-tag">บทที่ 4 • ทดสอบความเข้าใจ</span>
+        <h2 class="section-title">🎮 ภารกิจ Forest Quest Quiz</h2>
+        <p class="section-sub">เลือก Phrasal Verb ให้เหมาะกับสถานการณ์จริงในชีวิตประจำวัน เพื่อพิชิตแอปเปิ้ลทองคำ!</p>
+      </div>
+
+      <div class="story-panel">
+        <span class="nail tl"></span><span class="nail tr"></span>
+        <span class="nail bl"></span><span class="nail br"></span>
+
+        <div class="quiz-meta">
+          <span id="quizCounter">ข้อที่ 1 / 8</span>
+          <span id="quizScore">คะแนน: 0 🍎</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div id="quizBody">
+          <div class="quiz-question" id="quizQuestion"></div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div class="quiz-actions">
+            <button class="btn-primary" id="nextQuizBtn" onclick="nextQuestion()" style="display:none;">ข้อถัดไป ➡️</button>
+            <button class="btn-secondary" id="restartQuizBtn" onclick="startQuiz()" style="display:none;">🔄 เล่นใหม่อีกครั้ง</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="forest-floor">
+    <p><strong>Once Upon a Phrasal Verb</strong> • สื่อการเรียนรู้เสริมทักษะภาษาอังกฤษสำหรับนักเรียนชั้นมัธยมศึกษาตอนต้น (ม.1 – ม.3)</p>
+    <p style="margin-top:4px; opacity:0.85;">สร้างขึ้นจากธีมบอร์ดนิทานในห้องเรียน — "Mix Two Words, One New Meaning!" 🍎🐦</p>
+  </footer>
+
+  <script>
+    // Font size toggle for classroom projector mode
+    let currentFontSize = 16;
+    function adjustFont(delta) {
+      currentFontSize = Math.min(22, Math.max(13, currentFontSize + delta));
+      document.documentElement.style.setProperty('--font-size-base', currentFontSize + 'px');
+    }
+
+    // Complete Phrasal Verb Data (7 from the board + 8 daily-life bonus)
+    const phrasalData = [
+      {
+        word: "get along with",
+        part: "other",
+        fromBoard: true,
+        defEn: "To have a friendly relationship with someone.",
+        meanTh: "เข้ากันได้ดีกับ...",
+        example: "Lisa gets along well with all her classmates.",
+        tip: "ลองจำคู่กับเพื่อนสนิทที่เราคุยด้วยแล้วสบายใจ"
+      },
+      {
+        word: "run out of",
+        part: "out",
+        fromBoard: true,
+        defEn: "To have no more of something left.",
+        meanTh: "หมด / ใช้หมดแล้ว",
+        example: "We ran out of milk, so I will buy more.",
+        tip: "สังเกตคำว่า out = ออกจนหมดเกลี้ยง"
+      },
+      {
+        word: "calm down",
+        part: "down",
+        fromBoard: true,
+        defEn: "To stop feeling angry, worried, or excited.",
+        meanTh: "ใจเย็นลง / สงบสติอารมณ์",
+        example: "Take a deep breath and calm down before the test.",
+        tip: "down = กดอารมณ์ร้อนๆ ให้ลดลง"
+      },
+      {
+        word: "give up",
+        part: "up",
+        fromBoard: true,
+        defEn: "To stop trying or doing something.",
+        meanTh: "ยอมแพ้ / ล้มเลิก",
+        example: "Don't give up! You can do it.",
+        tip: "ยกธงขาวยอมแพ้ = give up"
+      },
+      {
+        word: "hang out",
+        part: "out",
+        fromBoard: true,
+        defEn: "To spend free time relaxing or having fun with friends.",
+        meanTh: "ไปเที่ยวเล่น / นั่งชิลกับเพื่อน",
+        example: "We usually hang out at the mall after school.",
+        tip: "out = ออกไปข้างนอกใช้เวลาว่าง"
+      },
+      {
+        word: "look forward to",
+        part: "other",
+        fromBoard: true,
+        defEn: "To feel happy and excited about something going to happen.",
+        meanTh: "ตั้งตารอคอย (อย่างตื่นเต้น)",
+        example: "I am looking forward to the weekend.",
+        tip: "forward = มองไปข้างหน้า! ตามด้วย V.ing หรือคำนาม"
+      },
+      {
+        word: "throw away",
+        part: "other",
+        fromBoard: true,
+        defEn: "To put something in the trash because you do not need it.",
+        meanTh: "ทิ้งขยะ / โยนทิ้ง",
+        example: "Don't throw away that plastic bottle, we should reuse it.",
+        tip: "away = ออกไปให้พ้นตัว (โยนลงถังขยะ)"
+      },
+      // Bonus daily-life phrasal verbs for M.1-M.3
+      {
+        word: "wake up",
+        part: "up",
+        fromBoard: false,
+        defEn: "To stop sleeping.",
+        meanTh: "ตื่นนอน",
+        example: "I wake up at 6:30 AM every weekday.",
+        tip: "up = ลุกขึ้นจากเตียง"
+      },
+      {
+        word: "turn off",
+        part: "off",
+        fromBoard: false,
+        defEn: "To stop a machine or light from working.",
+        meanTh: "ปิด (ไฟ / พัดลม / เครื่องใช้ไฟฟ้า)",
+        example: "Please turn off the lights before leaving the room.",
+        tip: "off = ตัดสวิตช์ ตรงข้ามกับ turn on"
+      },
+      {
+        word: "look for",
+        part: "other",
+        fromBoard: false,
+        defEn: "To try to find someone or something.",
+        meanTh: "มองหา / ค้นหา",
+        example: "I am looking for my English notebook.",
+        tip: "ใช้เมื่อของหายแล้วกำลังตามหา"
+      },
+      {
+        word: "pick up",
+        part: "up",
+        fromBoard: false,
+        defEn: "To lift something or collect someone.",
+        meanTh: "หยิบขึ้นมา / ไปรับ (คน)",
+        example: "My dad will pick me up after school.",
+        tip: "up = ยกขึ้นจากพื้น หรือไปรับขึ้นรถ"
+      },
+      {
+        word: "put off",
+        part: "off",
+        fromBoard: false,
+        defEn: "To delay something to a later time.",
+        meanTh: "เลื่อนออกไป / ผัดวันประกันพรุ่ง",
+        example: "Don't put off your homework until midnight!",
+        tip: "off = ผลักงานออกไปก่อน"
+      },
+      {
+        word: "write down",
+        part: "down",
+        fromBoard: false,
+        defEn: "To record information on paper.",
+        meanTh: "จดบันทึกไว้",
+        example: "Write down these phrasal verbs in your notebook.",
+        tip: "down = จรดปากกาลงบนกระดาษ"
+      },
+      {
+        word: "find out",
+        part: "out",
+        fromBoard: false,
+        defEn: "To discover a fact or piece of information.",
+        meanTh: "ค้นพบ / รู้ความจริง",
+        example: "We need to find out who broke the window.",
+        tip: "out = สืบจนความจริงเปิดเผยออกมา"
+      },
+      {
+        word: "take off",
+        part: "off",
+        fromBoard: false,
+        defEn: "To remove clothing, or for a plane to leave the ground.",
+        meanTh: "ถอด (เสื้อผ้า/รองเท้า) / เครื่องบินขึ้น",
+        example: "Please take off your shoes before entering the classroom.",
+        tip: "off = แยกออกจากตัว หรือแยกออกจากพื้น"
+      }
+    ];
+
+    // Magic Mixer Logic
+    const mixerPairs = {
+      "give|up": { mean: "ยอมแพ้ / เลิกพยายาม", ex: "Don't give up! You can do it." },
+      "calm|down": { mean: "ใจเย็นลง / สงบสติอารมณ์", ex: "Take a deep breath and calm down." },
+      "run|out of": { mean: "หมด / ไม่เหลือแล้ว", ex: "We ran out of milk, so I will buy more." },
+      "hang|out": { mean: "ไปเที่ยวเล่น / นั่งชิลกับเพื่อน", ex: "We hang out at the mall after school." },
+      "look|forward to": { mean: "ตั้งตารอคอยอย่างตื่นเต้น", ex: "I look forward to the weekend." },
+      "throw|away": { mean: "ทิ้งขยะ / โยนทิ้ง", ex: "Don't throw away that plastic bottle." },
+      "get|along with": { mean: "เข้ากันได้ดีกับ...", ex: "Lisa gets along well with her classmates." }
+    };
+
+    function updateMixer() {
+      const v = document.getElementById('verbSelect').value;
+      const p = document.getElementById('partSelect').value;
+      const key = `${v}|${p}`;
+      const res = document.getElementById('mixerResult');
+      const data = mixerPairs[key];
+
+      if (data) {
+        res.innerHTML = `
+          <div class="mixer-result-word">${v} ${p}</div>
+          <div class="mixer-result-mean">✨ ${data.mean}</div>
+          <div class="mixer-result-ex">"${data.ex}"</div>
+        `;
+      } else {
+        const correct = phrasalData.find(item => item.word.startsWith(v + " "));
+        res.innerHTML = `
+          <div class="mixer-result-word" style="color:#744425;">${v} + ${p} ?</div>
+          <div class="mixer-result-mean" style="font-size:0.98rem;">คู่นี้ยังไม่ใช่คำหลักบนบอร์ดของเรา!</div>
+          <div class="mixer-result-ex">ลองจับคู่เป็น <strong>"${correct ? correct.word : ''}"</strong> ดูสิ!</div>
+        `;
+      }
+    }
+
+    // Speech synthesis helper
+    function speakWord(text, e) {
+      e.stopPropagation();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    // Render Flip Cards
+    let activeFilter = 'all';
+
+    function setFilter(filter, btn) {
+      activeFilter = filter;
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderCards();
+    }
+
+    function renderCards() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('cardsGrid');
+
+      const filtered = phrasalData.filter(item => {
+        const matchFilter =
+          activeFilter === 'all' ||
+          (activeFilter === 'board' && item.fromBoard) ||
+          item.part === activeFilter;
+
+        const matchQuery =
+          !query ||
+          item.word.toLowerCase().includes(query) ||
+          item.meanTh.toLowerCase().includes(query) ||
+          item.defEn.toLowerCase().includes(query);
+
+        return matchFilter && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px; font-weight:600;">ไม่พบคำศัพท์ที่ค้นหา ลองพิมพ์คำอื่นดูนะครับ 🐦</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="card-front">
+              <span class="board-badge ${item.fromBoard ? '' : 'bonus'}">
+                ${item.fromBoard ? '⭐ คำศัพท์จากบอร์ด' : '✨ คำใช้บ่อยเพิ่มเติม'}
+              </span>
+              <div>
+                <div class="phrasal-word">${item.word}</div>
+                <p class="phrasal-def-en">${item.defEn}</p>
+              </div>
+              <div class="card-actions">
+                <button class="speak-btn" onclick="speakWord('${item.word}', event)">🔊 ฟังเสียง</button>
+                <span>คลิกเพื่อดูคำแปล ↻</span>
+              </div>
+            </div>
+            <div class="card-back">
+              <span class="board-badge" style="background:#4a95bf; color:#fff;">ความหมาย & ตัวอย่าง</span>
+              <div>
+                <div class="phrasal-mean-th">${item.meanTh}</div>
+                <div class="phrasal-ex">"${item.example}"</div>
+              </div>
+              <div class="card-actions">
+                <span style="font-size:0.78rem; color:#4f2c17; text-align:left;">💡 ${item.tip}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Forest Quest Quiz Logic
+    const quizQuestions = [
+      {
+        q: "1. เพื่อนกำลังเครียดมากก่อนเข้าห้องสอบ เราควรพูดกับเพื่อนว่าอย่างไร?",
+        opts: ["calm down", "throw away", "run out of", "turn off"],
+        ans: 0,
+        explain: "calm down แปลว่า ใจเย็นลง / สงบสติอารมณ์"
+      },
+      {
+        q: "2. “We ______ milk, so I need to go to the supermarket.”",
+        opts: ["hang out", "ran out of", "looked forward to", "got along with"],
+        ans: 1,
+        explain: "ran out of แปลว่า หมดแล้ว (สังเกตจากต้องไปซื้อเพิ่ม)"
+      },
+      {
+        q: "3. หลังเลิกเรียน พวกเราชอบไป ______ ที่ห้างสรรพสินค้าด้วยกัน",
+        opts: ["give up", "turn off", "hang out", "take off"],
+        ans: 2,
+        explain: "hang out แปลว่า ไปเที่ยวเล่นหรือใช้เวลาว่างกับเพื่อน"
+      },
+      {
+        q: "4. ข้อสอบยากแค่ไหนก็ห้าม ______ นะ! (Don't ______! You can do it!)",
+        opts: ["wake up", "give up", "write down", "put off"],
+        ans: 1,
+        explain: "give up แปลว่า ยอมแพ้ / ล้มเลิก"
+      },
+      {
+        q: "5. “I am really ______ the school trip next Friday!” (ตั้งตารอคอย)",
+        opts: ["looking for", "looking forward to", "getting along with", "finding out"],
+        ans: 1,
+        explain: "look forward to แปลว่า ตั้งตารอคอยอย่างตื่นเต้น"
+      },
+      {
+        q: "6. ถ้าจะบอกว่า 'ทิ้งมันลงถังขยะไปเลย' โดยใช้สรรพนาม it ข้อใดเรียงคำถูกต้อง?",
+        opts: ["throw away it", "away throw it", "throw it away", "it throw away"],
+        ans: 2,
+        explain: "กฎสำคัญ! เมื่อกรรมเป็นสรรพนาม (it/them) ต้องวางไว้ตรงกลางเสมอ → throw it away"
+      },
+      {
+        q: "7. “Lisa ______ well with all her classmates.” (เข้ากันได้ดีกับเพื่อนร่วมห้อง)",
+        opts: ["gets along", "puts off", "turns off", "wakes up"],
+        ans: 0,
+        explain: "get along with แปลว่า เข้ากันได้ดีกับ..."
+      },
+      {
+        q: "8. ก่อนออกจากห้องเรียน อย่าลืม ______ ไฟและพัดลมเพื่อประหยัดพลังงาน",
+        opts: ["pick up", "turn off", "find out", "give up"],
+        ans: 1,
+        explain: "turn off แปลว่า ปิดเครื่องใช้ไฟฟ้า/ไฟ"
+      }
+    ];
+
+    let qIndex = 0;
+    let score = 0;
+
+    function startQuiz() {
+      qIndex = 0;
+      score = 0;
+      document.getElementById('restartQuizBtn').style.display = 'none';
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const q = quizQuestions[qIndex];
+      document.getElementById('quizCounter').textContent = `ข้อที่ ${qIndex + 1} / ${quizQuestions.length}`;
+      document.getElementById('quizScore').textContent = `คะแนน: ${score} 🍎`;
+      document.getElementById('progressFill').style.width = `${((qIndex) / quizQuestions.length) * 100}%`;
+      document.getElementById('quizQuestion').textContent = q.q;
+      document.getElementById('quizFeedback').className = 'quiz-feedback';
+      document.getElementById('nextQuizBtn').style.display = 'none';
+
+      const optsDiv = document.getElementById('quizOptions');
+      optsDiv.innerHTML = q.opts.map((opt, idx) =>
+        `<button class="quiz-opt" onclick="checkAnswer(${idx}, this)">${opt}</button>`
+      ).join('');
+    }
+
+    function checkAnswer(selected, btn) {
+      const q = quizQuestions[qIndex];
+      const allBtns = document.querySelectorAll('.quiz-opt');
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById('quizFeedback');
+      if (selected === q.ans) {
+        score++;
+        btn.classList.add('correct');
+        fb.textContent = `🎉 ถูกต้อง! เก่งมาก — ${q.explain}`;
+        fb.className = 'quiz-feedback show ok';
+      } else {
+        btn.classList.add('wrong');
+        allBtns[q.ans].classList.add('correct');
+        fb.textContent = `💡 ยังไม่ใช่นะ คำตอบที่ถูกคือ "${q.opts[q.ans]}" — ${q.explain}`;
+        fb.className = 'quiz-feedback show err';
+      }
+
+      document.getElementById('quizScore').textContent = `คะแนน: ${score} 🍎`;
+
+      if (qIndex < quizQuestions.length - 1) {
+        document.getElementById('nextQuizBtn').style.display = 'inline-flex';
+      } else {
+        document.getElementById('progressFill').style.width = '100%';
+        setTimeout(() => {
+          document.getElementById('quizQuestion').innerHTML =
+            `🏆 สรุปผลภารกิจ: คุณได้ <strong>${score} / ${quizQuestions.length}</strong> คะแนน! ${score >= 7 ? 'สุดยอดเจ้าป่าแห่ง Phrasal Verb!' : score >= 5 ? 'เก่งมาก ลองทบทวนการ์ดอีกนิดเต็มแน่นอน!' : 'ไม่เป็นไร ลองทบทวนการ์ดคำศัพท์แล้วมาสู้ใหม่นะ!'}`;
+          document.getElementById('quizOptions').innerHTML = '';
+          document.getElementById('restartQuizBtn').style.display = 'inline-flex';
+        }, 1200);
+      }
+    }
+
+    function nextQuestion() {
+      qIndex++;
+      loadQuestion();
+    }
+
+    // Initialize
+    renderCards();
+    startQuiz();
+  </script>
+</body>
+</html>
